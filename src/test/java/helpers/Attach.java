@@ -36,20 +36,20 @@ public class Attach {
         );
     }
 
-    @Attachment(value = "Video", type = "text/html", fileExtension = ".html")
-    public static String addVideo() {
-        return "<html><body><video width='100%' height='100%' controls autoplay><source src='"
-                + getVideoUrl()
-                + "' type='video/mp4'></video></body></html>";
-    }
+//    @Attachment(value = "Video", type = "text/html", fileExtension = ".html")
+//    public static String addVideo() {
+//        return "<html><body><video width='100%' height='100%' controls autoplay><source src='"
+//                + getVideoUrl()
+//                + "' type='video/mp4'></video></body></html>";
+//    }
 
-    public static URL getVideoUrl() {
-        String videoUrl = "https://selenoid.qa.guru/video/" + sessionId() + ".mp4";
-        try {
-            return new URL(videoUrl);
-        } catch (MalformedURLException e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
+//    public static URL getVideoUrl() {
+//        String videoUrl = "https://selenoid.qa.guru/video/" + sessionId() + ".mp4";
+//        try {
+//            return new URL(videoUrl);
+//        } catch (MalformedURLException e) {
+//            e.printStackTrace();
+//        }
+//        return null;
+//    }
 }

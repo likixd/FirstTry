@@ -23,15 +23,17 @@ public class BaseTest {
     @BeforeAll
     static void beforeAll(){
 
-        Configuration.baseUrl = "https://demoqa.com";
+        Configuration.baseUrl = System.getProperty("baseUrl", "https://demoqa.com");
+        Configuration.browser = System.getProperty("browser", "chrome");
+
+//        Configuration.baseUrl = "https://demoqa.com";
 //        Configuration.browser = "chrome";
 //        Configuration.browserVersion = "148.0";
 //        Configuration.remote = "https://user1:1234@selenoid.qa.guru/wd/hub";
 
         browserSize= "1920x1080";
         Configuration.browser = "chrome";
-//        Configuration.browserVersion = "151.0";
-//        Configuration.timeout = 15000;
+
         ChromeOptions chromeOptions = new ChromeOptions();
         chromeOptions.addArguments("--disable-dev-shm-usage", "--no-sandbox");
         chromeOptions.setCapability("se:cdpEnabled", false);
@@ -39,7 +41,7 @@ public class BaseTest {
                 "enableVNC", true,
                 "enableVideo", true
         ));
-        Configuration.browserCapabilities = chromeOptions;
+//        Configuration.browserCapabilities = chromeOptions;
         Configuration.remote = "https://user1:1234@selenoid.qa.guru/wd/hub";
 
     }
@@ -48,9 +50,9 @@ public class BaseTest {
     void afterAll() {
         Attach.screenshotAs("Last screenshot");
         Attach.pageSource();
-        Attach.attachAsText("Some file", "Some content");
-        Attach.browserConsoleLogs();
-        Attach.addVideo();
+//        Attach.attachAsText("Some file", "Some content");
+//        Attach.browserConsoleLogs();
+//        Attach.addVideo();
         closeWebDriver();
     }
 }
