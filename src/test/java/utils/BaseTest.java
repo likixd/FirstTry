@@ -29,7 +29,8 @@ public class BaseTest {
         Configuration.browserVersion = System.getProperty("browserVersion", "148.0");
         Configuration.browserSize = System.getProperty("browserSize", "1920x1080");
         Configuration.remote = System.getProperty("remoteUrl");
-        Configuration.headless = System.getProperty("headless", false);
+        Configuration.headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
+
 
 //        Configuration.baseUrl = "https://demoqa.com";
 //        Configuration.browser = "chrome";
