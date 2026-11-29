@@ -11,6 +11,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import java.util.Map;
 
 import static com.codeborne.selenide.Configuration.browserSize;
+import static com.codeborne.selenide.Configuration.headless;
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 
 public class BaseTest {
@@ -27,6 +28,8 @@ public class BaseTest {
         Configuration.browser = System.getProperty("browser", "chrome");
         Configuration.browserVersion = System.getProperty("browserVersion", "148.0");
         Configuration.browserSize = System.getProperty("browserSize", "1920x1080");
+        Configuration.remote = System.getProperty("remoteUrl");
+        Configuration.headless = System.getProperty("headless", false);
 
 //        Configuration.baseUrl = "https://demoqa.com";
 //        Configuration.browser = "chrome";
@@ -42,7 +45,6 @@ public class BaseTest {
                 "enableVideo", true
         ));
         Configuration.browserCapabilities = chromeOptions;
-        Configuration.remote = "https://user1:1234@selenoid.qa.guru/wd/hub";
 
     }
 
